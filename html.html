@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas 虚拟滚动表格 - 高性能大数据表格演示</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部信息 -->
+        <header class="header">
+            <h1>🚀 Canvas 虚拟滚动表格</h1>
+            <p class="subtitle">基于 Web Worker + OffscreenCanvas 的高性能表格渲染方案</p>
+        </header>
+
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <div class="control-group">
+                <h3>📊 数据量测试</h3>
+                <button id="loadSmall" class="btn btn-small">小数据集 (1K × 20)</button>
+                <button id="loadMedium" class="btn btn-medium">中数据集 (50K × 50)</button>
+                <button id="loadLarge" class="btn btn-large">大数据集 (100K × 100)</button>
+                <button id="loadXLarge" class="btn btn-xlarge">超大数据集 (1M × 100)</button>
+            </div>
+
+            <div class="control-group">
+                <h3>⚙️ 配置选项</h3>
+                <label>
+                    <input type="checkbox" id="showGrid" checked> 显示网格线
+                </label>
+                <label>
+                    <input type="checkbox" id="showStats" checked> 显示性能统计
+                </label>
+                <label>
+                    缓冲区大小:
+                    <input type="number" id="bufferSize" value="5" min="0" max="20" style="width: 60px;">
+                </label>
+            </div>
+        </div>
+
+        <!-- 性能统计 -->
+        <div class="stats-panel" id="statsPanel">
+            <div class="stat-item">
+                <span class="stat-label">数据量:</span>
+                <span class="stat-value" id="dataSize">0 × 0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">可见单元格:</span>
+                <span class="stat-value" id="visibleCells">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">渲染时间:</span>
+                <span class="stat-value" id="renderTime">0ms</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">FPS:</span>
+                <span class="stat-value" id="fps">60</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">滚动位置:</span>
+                <span class="stat-value" id="scrollPos">0, 0</span>
+            </div>
+        </div>
+
+        <!-- 表格容器 -->
+        <div class="table-wrapper">
+            <div id="tableContainer" class="table-container">
+                <canvas id="canvas"></canvas>
+                
+                <!-- 垂直滚动条 -->
+                <div class="scrollbar scrollbar-vertical" id="vScrollbar">
+                    <div class="scrollbar-thumb" id="vThumb"></div>
+                </div>
+                
+                <!-- 水平滚动条 -->
+                <div class="scrollbar scrollbar-horizontal" id="hScrollbar">
+                    <div class="scrollbar-thumb" id="hThumb"></div>
+                </div>
+                
+                <!-- 加载提示 -->
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="loading-spinner"></div>
+                    <p>正在初始化数据...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 使用说明 -->
+        <div class="instructions">
+            <h3>💡 使用说明</h3>
+            <ul>
+                <li><strong>鼠标滚轮</strong> - 垂直滚动表格</li>
+                <li><strong>Shift + 滚轮</strong> - 水平滚动表格</li>
+                <li><strong>拖拽滚动条</strong> - 快速定位</li>
+                <li><strong>点击滚动条轨道</strong> - 跳转到对应位置</li>
+            </ul>
+        </div>
+
+        <!-- 技术信息 -->
+        <div class="tech-info">
+            <h3>🔬 技术特性</h3>
+            <div class="tech-badges">
+                <span class="badge badge-primary">虚拟滚动</span>
+                <span class="badge badge-success">Web Worker</span>
+                <span class="badge badge-info" id="offscreenBadge">检测中...</span>
+                <span class="badge badge-warning">节流优化</span>
+                <span class="badge badge-secondary">坐标缓存</span>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>Canvas Virtual Scroll Table v1.0.0 | MIT License | 2026</p>
+        </footer>
+    </div>
+
+    <!-- 引入脚本 -->
+    <script src="demo_data.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
